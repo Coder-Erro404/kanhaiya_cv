@@ -1,542 +1,1205 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kanhaiya Khansare </title>
-    <!-- google font icons -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-    <!-- local css file -->
-    <link href="{% static 'css/style.css' %}" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" href="./social-media-icons.css">
-    <script src="https://kit.fontawesome.com/66aa7c98b3.js" crossorigin="anonymous"></script>
-    <link rel="icon" type="image/x-icon" href="{% static 'img/K.gif' %}">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Audiowide|Sofia|Trirong">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-  </head>
-  <body>
-  
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Kanhaiya Khansare - QA Engineer and Software Tester with 6+ years of experience in manual testing, automation, API testing, and performance testing."
+  >
+  <title>Kanhaiya Khansare | QA Engineer</title>
 
-    <!-- header section starts -->
-    <header class="header" id="header">
-      <a><i class="menu material-icons"> menu </i></a>
-      <nav class="navbar">
-        <a href="#">home</a>
-        <a href="#about">about</a>
-        <a href="#Profile">Profile</a>
-        <a href="#services">Skill</a>
-        <!-- <a href="#portfolio">portfolio</a> -->
-        <a href="#contact">contact</a>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --dark: #0f172a;
+      --text: #475569;
+      --muted: #64748b;
+      --light: #f8fafc;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    .section-heading {
+      margin-bottom: 42px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      color: var(--dark);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-content {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      color: var(--dark);
+      font-size: 1.2rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      padding: 10px 16px;
+      color: var(--white) !important;
+      background: var(--primary);
+      border-radius: 9px;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 90px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.09), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      margin-bottom: 22px;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      color: var(--dark);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      color: var(--dark);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      font-size: 1.03rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--primary);
+    }
+
+    .button-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      color: var(--dark);
+      border-color: var(--border);
+      background: var(--white);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-contact a:hover {
+      color: var(--primary);
+    }
+
+    .hero-card {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card-label {
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-stat {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-stat:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: var(--dark);
+      font-size: 1.75rem;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      margin-bottom: 16px;
+    }
+
+    .about-copy strong {
+      color: var(--dark);
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .highlight-card {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .highlight-card h3 {
+      color: var(--dark);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .highlight-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .skill-card {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .skill-card h3 {
+      color: var(--dark);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-tag {
+      padding: 7px 11px;
+      border: 1px solid #dbeafe;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Experience */
+    .experience-list {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .experience-item {
+      position: relative;
+      padding: 0 0 36px 30px;
+      border-left: 2px solid #dbeafe;
+    }
+
+    .experience-item:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .experience-item::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: -7px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    .experience-card {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+
+    .experience-header h3 {
+      color: var(--dark);
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .experience-company {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .experience-date {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--light);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .experience-card ul {
+      padding-left: 20px;
+    }
+
+    .experience-card li {
+      margin-bottom: 8px;
+    }
+
+    .experience-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .project-card h3 {
+      color: var(--dark);
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tools span {
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--light);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Education */
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .education-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .education-card h3 {
+      color: var(--dark);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact */
+    .contact-panel {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 38px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .contact-panel h3 {
+      color: var(--dark);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        max-width: 560px;
+      }
+
+      .hero {
+        padding-top: 75px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .section {
+        padding: 65px 0;
+      }
+
+      .nav-content {
+        min-height: auto;
+        padding: 16px 0;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+
+      .nav-cta {
+        padding: 7px 10px;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .hero-card {
+        padding: 24px;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .experience-card {
+        padding: 22px;
+      }
+
+      .contact-panel {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .hero-contact {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a class="logo" href="#home">Kanhaiya Khansare<span>.</span></a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a class="nav-cta" href="#contact">Contact</a></li>
+        </ul>
       </nav>
-    </header>
-    <!-- header section ends -->
-    
-    <!-- home section starts -->
-    
-    <section class="home" id="home" onclick>
-      
-      <div id=background_0 onclick> </div>
-
-          <!-- emulate website -->
-          <!--------------------->
-
-      <!-- <div class="box1">
-        <span></span>
-        </div> -->
-    </section>
-    <!-- home section ends -->
-<!-- about section starts -->
-<section class="about" id="about">
-  <div class="box-container">
-    <div class="box">
-      <p>Hello I'm <span class="typed-text"></span><span class="cursor">&nbsp;</span></p>
-      <p class="texts">
-        Detail-oriented QA professional with over 4 years of experience in software testing and qualityassurance. Proven expertise in test planning, execution, 
-        defect tracking, and regression testing. Adeptat using various testing tools and methodologies. Strong communicator and collaborator, skilledinworking with 
-        cross-functional teams to deliver high-quality products within tight deadlines.Dedicated to continuous learning and staying updated with the latest QA trends and 
-        technologies todrive process improvements and enhance overall product quality.
-      </p>
-      <a href="{% static 'data/KANHAIYA KHANSARE.pdf' %}" download="KANHAIYA KHANSARE.pdf"class="btn">download CV</a>
     </div>
-    <div class="box">
-      <div class="image">
-        <img src="{% static 'img/kanhaiya1.png' %}" alt="" />
-      </div>
-    </div>
-    
-  </div>
-</section>
-<!-- about section ends -->
-  
-    <!-- resume section starts -->
-    <section class="resume" id="Profile">
-      <h1 class="heading">My <span>Profile</span></h1>
-      <div class="col-container">
-        <div class="col">
-          <h2>Professional Experience</h2>
-          <div class="box">
-            <span><i class="fa fa-briefcase" target="blank">  Sate Development</i><p class="university">Oct 2021 - Present  </p> </span>
-            <h4 >Quality Assurance</h4> 
+  </header>
 
-          
-          <ul class="list" >
-           <li>Collaborated with cross-functional teams to develop detailed
-            test plans and test cases for web and mobile applications.</li> 
-           <li>Performed both manual and automated testing, ensuring the
-            stability and functionality of software following development
-            updates and changes.</li>
-            <li>Utilized Jira and Excel for defect tracking, reporting, and
-              maintaining detailed documentation, ensuring seamless
-              communication between development and QA teams.
-              </li>
-            <li>Selenium for automated testing to enhance efficiency and
-              coverage.</li> 
-            <li>Identified and categorized gaps in software functionality,
-              performance, and adherence to standards</li>
-            <li>Ensured high-quality releases by thoroughly analyzing and
-              documenting test results</li> 
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="status-dot"></span>
+            QA Engineer · Software Tester
+          </div>
 
-            </ul>
-            <p class="university"> Andheri Mumbai  </p>
-          </div>
-          <div class="box">
-            
-            <span><i class="fa fa-briefcase" target="blank">Adnac Business Solutions</i><p class="university">Sept 2018-Aug 2019  </p> </span>
-            <h4 >Software Tester</h4> 
-            <h3></h3>
-            <ul class="list">
-            <li>Executed detailed test plans and cases using Selenium,
-              leveraging basic automation skills to significantly improve
-              software quality.</li>
-            <li>Collaborated closely with development teams to effectively
-              troubleshoot and resolve issues.</li>
-            <li>Designed and conducted performance tests to thoroughly
-              evaluate and enhance system scalability and responsiveness.
-              </li>
-              <li>Thoroughly documented and communicated test results, defect
-                reports, and project status to ensure clear understanding and
-                prompt action</li>
-                <li>Utilized basic Selenium skills to streamline testing processes
-                  and enhance efficiency during 1 year of hands-on experience.
-                  </li>
+          <h1>
+            Kanhaiya <span>Khansare</span>
+          </h1>
 
-            </ul>
-            <p class="university">  Goregaon Mumbai</p>
+          <p class="hero-subtitle">
+            Quality Assurance | Test Automation | API & Performance Testing
+          </p>
+
+          <p class="hero-description">
+            QA professional with 6+ years of experience in software testing,
+            including manual testing, automation, API testing, and performance
+            testing. Focused on delivering reliable software through structured
+            test coverage, clear defect reporting, and practical automation.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience">
+              View Experience
+            </a>
+            <a class="button button-secondary" href="#contact">
+              Contact Me
+            </a>
           </div>
-          <!-- <div class="box">
-            <span><i class="material-icons"> calendar_today </i> Oct-2016 To Aug-2017
-            </span>
-            <h3>Grofer Food Company</h3>
-            <p class="list" >Grofer Food Company as a billing process desk for 10 months (D.O)</p>
-            <p class="university">Address :- Grofer Food Company Turbe MIDC</p>
+
+          <div class="hero-contact">
+            <a href="mailto:kkhansare@gmail.com">kkhansare@gmail.com</a>
+            <a href="tel:+918898887276">+91 88988 87276</a>
+            <span>Mumbai, Maharashtra, India</span>
           </div>
-          <div class="box">
-            <span><i class="material-icons"> calendar_today </i> Nov-2012 To Sept-2013</span>
-            <h3> Reliance Fresh Private Limited</h3>
-            <p class="list" >Reliance Fresh Private Limited as a Data Operator for 9th month.</p>
-            <p class="university">Address :- Reliance Fresh Private Limited Turbe MIDC</p>
-          </div> -->
-          
         </div>
-        <div class="col">
-          <h2>Education</h2>
-          <div class="box">
-            <span>  <h4 >M.Sc in Information Technology (A.I)</h4> <p class="university">Aug-2021 </p> </span>
-            <span> <p >University of Mumbai </p> </span>
-           
-          
-          </div>
-          <div class="box">
-            <span><h4>B.Sc in Information Technology</h4><p class="university">Jan-2017 </p> </span>
-            <p >University of Mumbai </p>
-           
 
-         
-          
-          </div>
-          <div class="box">
-            <span> <h4 >Higher Secondary School Certificate (HSC)</h4><p class=" fab fa-work university"> March-2012 </p> </span>
-           <p>Mumbai </p>
-                   
-            
-          </div>
-          <div class="box">
-            <span> <h4>Secondary School Certificate (SSC)</h4><p class=" fab fa-work university"> March-2010  </p> </span>
-            <span><p>Mumbai </p></span>
-           
-            
+        <aside class="hero-card" aria-label="Professional highlights">
+          <p class="hero-card-label">Professional Snapshot</p>
 
-            
+          <div class="hero-stat">
+            <strong>6+ Years</strong>
+            <span>Quality Assurance Experience</span>
           </div>
-          <h2>Other Certificate</h2>
-          <div class="box">
-            <span> <h4>Software Testing Course</h4>
-           <p class=" fab fa-work university"> Sept-2018 </p> </span>
-            
-            <!-- <h4>Project's</h4> -->
-            <ul class="list">
-              <li> Manual Testing.</li>
-              <li>Automation testing</li>
-            </ul>
-            <p >Garware Institute of Career Education and Development</p>
+
+          <div class="hero-stat">
+            <strong>Automation</strong>
+            <span>Selenium with Python and Page Object Model</span>
           </div>
-          <div class="box">
-            <span><h4> Diploma in MS-office </h4>
-           <p class=" fab fa-work university"> Aug 2010 </p> </span>
-            
-            <!-- <h4>Project's</h4> -->
-            <ul class="list">
-              
-                <li>Ms-Office</li> 
-                <li> Corel-Draw </li>
-                <li>2D-Animation</li> 
-                <li>Flash</li>   
-               <li>Basic Web- Designing </li>
-            </ul>
-            <p >Anubhav Institute </p>
-          </div> 
-          <!-- <div class="box">
-            
-            <h3> Key Learning  in Master Degree</h3>
-            <h4>Project's</h4>
-            <ul class="list">
-              <li> Data Science</li>
-                <li>Big Data Analysis</li> 
-                <li>Modern Networking</li> 
-                <li>Artificial Intelligence</li>   
-               <li>Deep Learning </li>
-               <li>Machine Learning </li>
-               <li>Robotic Process Automation</li>
-               <li>Human Computer Interaction</li>
-            </ul>
-            <p class="university">Master Degree</p>
-          </div> -->
-        </div>
-        
+
+          <div class="hero-stat">
+            <strong>End-to-End QA</strong>
+            <span>Manual, API, performance, and web quality testing</span>
+          </div>
+        </aside>
       </div>
     </section>
-    <!-- resume section ends -->
 
-    
-  <!-- portfolio section starts -->
-  <!-- <section class="portfolio" id="portfolio">
-    <h1 class="heading">Featured <span>Portfolio</span></h1>
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">About Me</span>
+          <h2>Quality-focused testing, from planning to release</h2>
+          <p>
+            I help teams identify issues early and improve product quality
+            through effective testing and clear communication.
+          </p>
+        </div>
 
-    <div class="box-container">
-      <div class="box">
-        <div class="image">
-          <img src="{% static 'img/AI.gif' %}" alt="" />
-          <div class="content">
-            <h2>project #1</h2>
-          </div>
-        </div>
-      </div>
-      <div class="box">
-        <div class="image">
-          <img src="images/portfolio-2.jpeg" alt="" />
-          <div class="content">
-            <h2>project #2</h2>
-          </div>
-        </div>
-      </div>
-      <div class="box">
-        <div class="image">
-          <img src="images/portfolio-3.jpeg" alt="" />
-          <div class="content">
-            <h2>project #3</h2>
-          </div>
-        </div>
-      </div>
-      <div class="box">
-        <div class="image">
-          <img src="images/portfolio-4.jpeg" alt="" />
-          <div class="content">
-            <h2>project #4</h2>
-          </div>
-        </div>
-      </div>
-      <div class="box">
-        <div class="image">
-          <img src="images/portfolio-5.jpeg" alt="" />
-          <div class="content">
-            <h2>project #5</h2>
-          </div>
-        </div>
-      </div>
-      <div class="box">
-        <div class="image">
-          <img src="images/portfolio-6.jpeg" alt="" />
-          <div class="content">
-            <h2>project #6</h2>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-  <!-- portfolio section ends -->
-
-    <!-- clients section starts -->
-    <!-- <section class="clients" id="clients">
-      <h1 class="heading">Client <span>Testimonial</span></h1>
-      <div class="box-container">
-        <div class="box">
-          <div class="image">
-            <img src="images/person_1.jpg" alt="" />
-          </div>
-          <div class="content">
+        <div class="about-grid">
+          <div class="about-copy">
             <p>
-              "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nam dolore beatae
-              recusandae magnam veniam molestias modi nobis unde. "
+              I am a <strong>QA Engineer and Software Tester</strong> with
+              6+ years of experience testing web and mobile applications.
+              My experience includes understanding requirements, preparing
+              test scenarios and test cases, executing functional and
+              regression tests, reporting defects, and validating fixes.
             </p>
-            <p>- ethan, CEO <span>XYZ Inc</span></p>
-          </div>
-        </div>
-        <div class="box">
-          <div class="image">
-            <img src="images/person_2.jpg" alt="" />
-          </div>
-          <div class="content">
+
             <p>
-              "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nam dolore beatae
-              recusandae magnam veniam molestias modi nobis unde. "
+              I have hands-on experience building and maintaining UI automation
+              using <strong>Selenium with Python and the Page Object Model</strong>.
+              I also work with API testing, performance testing, and website
+              quality checks.
             </p>
-            <p>- ethan, CEO <span>XYZ Inc</span></p>
-          </div>
-        </div>
-        <div class="box">
-          <div class="image">
-            <img src="images/person_3.jpg" alt="" />
-          </div>
-          <div class="content">
+
             <p>
-              "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nam dolore beatae
-              recusandae magnam veniam molestias modi nobis unde. "
+              I aim to combine thoughtful manual testing with reliable
+              automation so that teams can release software with confidence.
             </p>
-            <p>- ethan, CEO <span>XYZ Inc</span></p>
+          </div>
+
+          <div class="about-highlights">
+            <article class="highlight-card">
+              <h3>Test Automation</h3>
+              <p>Reusable Selenium-Python tests using Page Object Model.</p>
+            </article>
+
+            <article class="highlight-card">
+              <h3>API Testing</h3>
+              <p>REST API validation, response checks, and defect reporting.</p>
+            </article>
+
+            <article class="highlight-card">
+              <h3>Performance</h3>
+              <p>Load testing and performance analysis with Locust.</p>
+            </article>
+
+            <article class="highlight-card">
+              <h3>Web Quality</h3>
+              <p>SEO checks, Lighthouse reports, and Core Web Vitals.</p>
+            </article>
           </div>
         </div>
       </div>
-    </section> -->
-    <!-- clients section ends -->
+    </section>
 
-    <!-- services section starts -->
-    <section  id="services">
-      <div class="skills-section">
-        <div class="heading">
-      <h1>Skills</h1> 
-         </div>
-         <div class="skills-container">
-           
-          <div class="skills-box">
-           <div class="skills-title">
-           <div class="skills-img">
-            <img src="{% static 'img/search.png' %}"    alt="" class="skills-icons">
-            </div>
-             <h2>Manual Tester</h2>
-            </div>
-            
-           </div>
-           
-           
-            <div class="skills-box">
-           <div class="skills-title">
-           <div class="skills-img">
-            <img src="{% static 'img/automation.png' %}"alt="" class="skills-icons">
-            </div>
-            <h2>Automation</h2>
-            </div>
-            
-           </div>
-           <div class="skills-box">
-            <div class="skills-title">
-            <div class="skills-img">
-             <img src="{% static 'img/Selenium_Logo.png' %}" alt="" class="skills-icons">
-             </div>
-             <h2>Selenium</h2>
-             </div>
-           
-            </div> 
-           
-            <div class="skills-box">
-           <div class="skills-title">
-           <div class="skills-img">
-            <img src="{% static 'img/python.png' %}" alt="" class="skills-icons">
-            </div>
-            <h2>Python</h2>
-            </div>
-         
-           </div>
+    <!-- Skills -->
+    <section class="section section-light" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Technical Skills</span>
+          <h2>Tools and testing expertise</h2>
+          <p>
+            A combination of hands-on testing methods, automation tools,
+            reporting, and development fundamentals.
+          </p>
+        </div>
 
-           <div class="skills-box">
-            <div class="skills-title">
-            <div class="skills-img">
-             <img src="{% static 'img/appium-test.png' %}" alt="" class="skills-icons">
-             </div>
-             <h2>Appium Studio</h2>
-             </div>
-           
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Automation Testing</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Selenium WebDriver</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Page Object Model</span>
+              <span class="skill-tag">Unittest</span>
+              <span class="skill-tag">Playwright</span>
             </div>
-           
-              <div class="skills-box">
-           <div class="skills-title">
-           <div class="skills-img">
-            <img src="{% static 'img/java.png' %}" alt="" class="skills-icons">
-            </div>
-            <h2>Core Java</h2>
-            </div>
-          
-           </div>
-           <div class="skills-box">
-            <div class="skills-title">
-            <div class="skills-img">
-             <img src="{% static 'img/django.png' %}" alt="" class="skills-icons">
-             </div>
-             <h2>Django </h2>
-             </div>
-           
-            </div>
+          </article>
 
-           
-              <div class="skills-box">
-           <div class="skills-title">
-           <div class="skills-img">
-            <img src="{% static 'img/browser.png' %}" alt="" class="skills-icons">
+          <article class="skill-card">
+            <h3>Manual & Functional Testing</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Functional Testing</span>
+              <span class="skill-tag">Regression Testing</span>
+              <span class="skill-tag">Smoke Testing</span>
+              <span class="skill-tag">Mobile Testing</span>
+              <span class="skill-tag">Test Case Design</span>
             </div>
-            <h2>HTML & CSS </h2>
+          </article>
+
+          <article class="skill-card">
+            <h3>API & Performance Testing</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Postman</span>
+              <span class="skill-tag">REST API Testing</span>
+              <span class="skill-tag">Locust</span>
+              <span class="skill-tag">Load Testing</span>
+              <span class="skill-tag">Response Validation</span>
             </div>
-          
-           </div>
-            <div class="skills-box">
-              <div class="skills-title">
-              <div class="skills-img">
-               <img src="{% static 'img/Visual_Studio.png' %}" alt="" class="skills-icons">
-               </div>
-               <h2>Visual Studio </h2>
-               </div>
-              </div>
-              <div class="skills-box">
-                <div class="skills-title">
-                <div class="skills-img">
-                 <img src="{% static 'img/GitHub.png' %}" alt="" class="skills-icons">
-                 </div>
-                 <h2>GitHub</h2>
-                 </div>
-               
+          </article>
+
+          <article class="skill-card">
+            <h3>Web Quality & Reporting</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">SEO Testing</span>
+              <span class="skill-tag">Lighthouse</span>
+              <span class="skill-tag">Core Web Vitals</span>
+              <span class="skill-tag">openpyxl</span>
+              <span class="skill-tag">Excel Reports</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Tools & Collaboration</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Jira</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">Agile / Scrum</span>
+              <span class="skill-tag">AI-assisted Coding</span>
+              <span class="skill-tag">Codex</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Technical Fundamentals</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">Core Java</span>
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">Basic Django</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Work Experience</span>
+          <h2>Professional journey</h2>
+          <p>
+            Experience across software testing, quality assurance,
+            and web application validation.
+          </p>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-item">
+            <div class="experience-card">
+              <div class="experience-header">
+                <div>
+                  <h3>Software Tester</h3>
+                  <p class="experience-company">
+                    Keltus Business Solutions Pvt. Ltd. · Client: IIFL Finance
+                  </p>
                 </div>
-           </div>
-        
-         </div>
+                <span class="experience-date">Dec 2024 – Present</span>
+              </div>
+
+              <ul>
+                <li>
+                  Perform quality assurance testing for finance-related
+                  web applications and customer journeys.
+                </li>
+                <li>
+                  Develop and maintain Selenium-Python automation using
+                  the Page Object Model.
+                </li>
+                <li>
+                  Automate form flows, navigation, EMI calculator, and
+                  loan-related modules.
+                </li>
+                <li>
+                  Create Excel test reports with openpyxl, including
+                  execution results, screenshots, and timestamped logs.
+                </li>
+                <li>
+                  Conduct API testing with Postman and support defect
+                  follow-up with stakeholders.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="experience-item">
+            <div class="experience-card">
+              <div class="experience-header">
+                <div>
+                  <h3>QA / Software Tester</h3>
+                  <p class="experience-company">SATE Development</p>
+                </div>
+                <span class="experience-date">Oct 2021 – Dec 2024</span>
+              </div>
+
+              <ul>
+                <li>
+                  Tested web and mobile applications through functional,
+                  regression, and exploratory testing.
+                </li>
+                <li>
+                  Prepared test plans, test scenarios, and test cases
+                  based on application requirements.
+                </li>
+                <li>
+                  Reported and tracked defects using Jira and maintained
+                  test execution records.
+                </li>
+                <li>
+                  Supported basic Selenium automation and performance
+                  testing activities.
+                </li>
+                <li>
+                  Worked with developers and team members to validate fixes
+                  and improve application quality.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="experience-item">
+            <div class="experience-card">
+              <div class="experience-header">
+                <div>
+                  <h3>Software Tester</h3>
+                  <p class="experience-company">ADNAC Solutions</p>
+                </div>
+                <span class="experience-date">2018 – Aug 2019</span>
+              </div>
+
+              <ul>
+                <li>
+                  Performed manual testing of web applications and
+                  documented test results.
+                </li>
+                <li>
+                  Created and executed test cases and reported application
+                  defects to the development team.
+                </li>
+                <li>
+                  Supported functional and regression testing activities
+                  during application updates.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
-    <!-- services section ends -->
 
-    <!-- blogs section starts -->
-    <!-- <section class="blogs" id="blogs">
-      <h1 class="heading">My <span>Blogs</span></h1>
-      <div class="box-container">
-        <div class="box">
-          <div class="image">
-            <img src="images/post-1.jpeg" alt="" />
-          </div>
-          <div class="content">
-            <h2>creative product designer from facebook</h2>
-            <p>
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Excepturi ut repudiandae,
-              adipisci sed esse velit.
-            </p>
-            <span><i class="material-icons"> calendar_today </i> Jan 9, 2022</span>
-            <span><i class="material-icons"> chat_bubble_outline </i> 5 comments</span>
-          </div>
+    <!-- Projects -->
+    <section class="section section-light" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Selected Work</span>
+          <h2>Testing projects and contributions</h2>
+          <p>
+            Examples of testing work and QA activities from my professional
+            experience.
+          </p>
         </div>
-        <div class="box">
-          <div class="image">
-            <img src="images/post-2.jpeg" alt="" />
-          </div>
-          <div class="content">
-            <h2>creative product designer from facebook</h2>
-            <p>
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Excepturi ut repudiandae,
-              adipisci sed esse velit.
-            </p>
-            <span><i class="material-icons"> calendar_today </i> Jan 9, 2022</span>
-            <span><i class="material-icons"> chat_bubble_outline </i> 5 comments</span>
-          </div>
-        </div>
-        <div class="box">
-          <div class="image">
-            <img src="images/post-3.jpeg" alt="" />
-          </div>
-          <div class="content">
-            <h2>creative product designer from facebook</h2>
-            <p>
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Excepturi ut repudiandae,
-              adipisci sed esse velit.
-            </p>
-            <span><i class="material-icons"> calendar_today </i> Jan 9, 2022</span>
-            <span><i class="material-icons"> chat_bubble_outline </i> 5 comments</span>
-          </div>
-        </div>
-      </div>
-    </section> -->
-    <!-- blogs section ends -->
 
-    <!-- contact section starts -->
-    <section class="contact" id="contact">
-      <h1 class="heading">Get <span>In Touch</span></h1>
-      <div class="col-container">
-        <div class="col">
-          <h2>Get In Touch</h2>
-          <input type="text" placeholder="Name" />
-          <input type="email" placeholder="Email" />
-          <input type="text" placeholder="Phone" />
-          <textarea name="" placeholder="write a message" id="" cols="30" rows="6"></textarea>
-          <a href="" class="btn">send message</a>
-        </div>
-        <div class="col">
-          <h2>My Contact Details</h2>
-          <p>email</p>
-          <span>kkhansare@gmail.com</span>
-          <br />
-          <br />
-          <p>phone</p>
-          <span>+91 8898887276</span>
-          <br />
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-number">01</div>
+            <h3>Web UI Automation Framework</h3>
+            <p>
+              Created and maintained Selenium-Python automation using
+              Page Object Model for forms, navigation, calculators,
+              and loan-related modules.
+            </p>
+            <div class="project-tools">
+              <span>Selenium</span>
+              <span>Python</span>
+              <span>POM</span>
+              <span>Unittest</span>
+            </div>
+          </article>
 
-          <br />
-          <p>address</p>
-          <span>Chembur Mumbai-400043</span>
-            
-          
+          <article class="project-card">
+            <div class="project-number">02</div>
+            <h3>Automated Test Reporting</h3>
+            <p>
+              Built Excel-based test execution reporting with test case
+              results, remarks, screenshots, and timestamped logs.
+            </p>
+            <div class="project-tools">
+              <span>Python</span>
+              <span>openpyxl</span>
+              <span>Excel</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">03</div>
+            <h3>API Testing</h3>
+            <p>
+              Validated REST API requests and responses, checked expected
+              behavior, and documented issues for follow-up.
+            </p>
+            <div class="project-tools">
+              <span>Postman</span>
+              <span>REST API</span>
+              <span>Defect Tracking</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">04</div>
+            <h3>Performance & Web Quality Checks</h3>
+            <p>
+              Worked with load testing and website quality checks, including
+              Lighthouse metrics, Core Web Vitals, and SEO validation.
+            </p>
+            <div class="project-tools">
+              <span>Locust</span>
+              <span>Lighthouse</span>
+              <span>Core Web Vitals</span>
+              <span>SEO</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
-    <!-- contact section ends -->
 
-    <!-- footer section starts -->
-     <section class="footer" id="footer">
-       <div class="socials">
-        <a rel="githubpage" href="https://github.com/Coder-Erro404"><ion-icon  name="logo-github" ><link ></ion-icon></a>
-        <a rel="githubpage" href="https://wa.me/918898887276/?text=Hi Sam, Whatsup“"><ion-icon name="logo-whatsapp"></ion-icon></a>
-        <a rel="githubpage" href="tel: +918898887276"><ion-icon name="call-outline"></ion-icon></a>
-          <a rel="githubpage" href="https://www.linkedin.com/in/kanhaiya-khansare-47a26a102"><ion-icon name="logo-linkedin"></ion-icon></a>
+    <!-- Education -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Education</span>
+          <h2>Academic background</h2>
+        </div>
+
+        <div class="education-grid">
+          <article class="education-card">
+            <h3>M.Sc. Information Technology (AI)</h3>
+            <p>University of Mumbai · 2021</p>
+          </article>
+
+          <article class="education-card">
+            <h3>B.Sc. Information Technology</h3>
+            <p>University of Mumbai · 2017</p>
+          </article>
+
+          <article class="education-card">
+            <h3>Software Testing Certification</h3>
+            <p>Garware Institute · 2018</p>
+          </article>
+
+          <article class="education-card">
+            <h3>Diploma in Computer</h3>
+            <p>Computer education</p>
+          </article>
+        </div>
       </div>
-      <p>Designed by Kanhaiya Khansare</p>
-    </section> 
-    <!-- footer section ends -->
+    </section>
 
-    <!-- ionicons cdn -->
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-3.2.1.min.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-    <!-- local js file -->
-       <!-- Bootstrap core JavaScript -->
-	<script src="{% static 'js/main.js' %}" type="text/javascript"></script>
-    <script src="//code.jquery.com/jquery-1.10.2.min.js"></script>
-    <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.2/js/bootstrap.min.js"></script>
-	<script type="text/javascript" src="http://code.jquery.com/jquery-latest.js"></script>
-  </body>
+    <!-- Contact -->
+    <section class="section section-light" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Let’s connect</h2>
+          <p>
+            Contact me for QA Engineer, Software Tester, or Test Automation
+            opportunities.
+          </p>
+        </div>
+
+        <div class="contact-panel">
+          <h3>Kanhaiya Khansare</h3>
+          <p>
+            QA Engineer · Software Tester · Test Automation
+          </p>
+
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:kkhansare@gmail.com">
+              Email
+            </a>
+
+            <a class="contact-link" href="tel:+918898887276">
+              Call
+            </a>
+
+            <a
+              class="contact-link"
+              href="https://kanhaiya.pythonanywhere.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Portfolio Website
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year"></span> Kanhaiya Khansare. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>
