@@ -15,11 +15,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-# from resume_app.views import redirect_root
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # path('', redirect_root),
-	path('', include('kanhaiya_app.urls')),
-
+    path('', include('kanhaiya_app.urls')),
 ]

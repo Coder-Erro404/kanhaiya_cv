@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ project.Decri|truncatechars:160 }}">
+  <title>{{ project.p_name }} | Kanhaiya Khansare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="navbar"><div class="container nav-content">
+    <a class="logo" href="{% url 'kanhaiya' %}">Kanhaiya Khansare<span>.</span></a>
+    <nav aria-label="Main navigation"><ul class="nav-links">
+      <li><a href="{% url 'kanhaiya' %}#about">About</a></li>
+      <li><a href="{% url 'projects' %}">Projects</a></li>
+      <li><a href="{% url 'kanhaiya' %}#contact">Contact</a></li>
+    </ul></nav>
+  </div></header>
+
+  <main class="container project-detail-page">
+    <a class="project-back" href="{% url 'projects' %}">← All projects</a>
+    <article class="project-detail-card">
+      {% if project.Img %}<img class="project-detail-image" src="{{ project.Img.url }}" alt="{{ project.p_name }}">{% endif %}
+      <div class="project-detail-body">
+        <p class="project-detail-meta">{% if project.author %}{{ project.author }} · {% endif %}{{ project.timeStamp|date:"d M Y" }}</p>
+        <h1>{{ project.p_name }}</h1>
+        {% if project.Decri %}<p class="project-detail-summary">{{ project.Decri }}</p>{% endif %}
+        {% if project.tech_stack %}<p class="project-detail-stack"><strong>Technology:</strong> {{ project.tech_stack }}</p>{% endif %}
+        {% if project.content %}<div class="project-detail-content">{{ project.content|linebreaks }}</div>{% endif %}
+        <div class="project-detail-actions">
+          {% if project.demo_url %}<a class="button button-primary" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>{% elif project.safe_p_url %}<a class="button button-primary" href="{{ project.safe_p_url }}" target="_blank" rel="noopener noreferrer">View project ↗</a>{% endif %}
+          {% if project.github_url %}<a class="button button-secondary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{% endif %}
+        </div>
+      </div>
+    </article>
+
+    {% if related_projects %}<section class="related-projects" aria-labelledby="related-heading">
+      <h2 id="related-heading">More selected work</h2>
+      <div class="related-project-grid">{% for related in related_projects %}<a class="related-project" href="{% url 'project_detail' related.sno %}">
+        {% if related.Img %}<img src="{{ related.Img.url }}" alt="" loading="lazy">{% endif %}
+        <span>{{ related.p_name }}</span><b aria-hidden="true">↗</b>
+      </a>{% endfor %}</div>
+    </section>{% endif %}
+  </main>
+  <footer><div class="container">© {% now "Y" %} Kanhaiya Khansare</div></footer>
+</body>
+</html>

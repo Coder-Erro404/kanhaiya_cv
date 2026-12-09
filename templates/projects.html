@@ -1,64 +1,91 @@
-{% extends "base.html" %}
-{% load static %}
-{% block content %}
-
-<h1 style="text-align: center;">Project's</h1>
-<br>
- {% for addblog in page_obj  %}
-
-    <section class="blog" id="Blog">
-         <div class="blog-card">
-        <div class="meta">
-        <div class="photo" style="background-image: url({{ addblog.Img.url }})"></div>      <ul class="details">
-        <li class="author"><a href="#">{{ addblog.p_name}}</a></li>
-        <li class="date">{{ addblog.timeStamp }}</li>
-        <li class="tags">
-          <ul>
-            <li><a href="#">Django</a></li>
-            <li><a href="#">Coding</a></li>
-            <li><a href="#">HTML</a></li>
-            <li><a href="#">CSS</a></li>
-            <li><a href="#">Bootstrap</a></li>
-            <li><a href="#">JavaScript</a></li>
-          </ul>
-        </li>
-      </ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Kanhaiya Khansare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#2563eb; --dark:#0f172a; --text:#475569; --muted:#64748b; --light:#f8fafc; --border:#e2e8f0; --white:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Inter",sans-serif; color:var(--text); background:var(--white); line-height:1.7; }
+    a { color:inherit; text-decoration:none; }
+    .container { width:min(1120px,92%); margin:0 auto; }
+    .navbar { position:sticky; top:0; z-index:100; background:rgba(255,255,255,.96); border-bottom:1px solid var(--border); backdrop-filter:blur(12px); }
+    .nav-content { min-height:76px; display:flex; align-items:center; justify-content:space-between; }
+    .logo { color:var(--dark); font-size:1.2rem; font-weight:800; }
+    .logo span { color:var(--primary); }
+    .nav-links { display:flex; gap:20px; list-style:none; }
+    .nav-links a { font-size:.9rem; font-weight:600; }
+    .nav-links a:hover { color:var(--primary); }
+    .header { padding:70px 0 36px; text-align:center; background:linear-gradient(180deg,#fff,#f8fafc); }
+    .header h1 { color:var(--dark); font-size:clamp(2.2rem,5vw,3.4rem); margin:0 0 10px; }
+    .header p { max-width:650px; margin:auto; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; padding:44px 0 80px; }
+    .card { overflow:hidden; border:1px solid var(--border); border-radius:16px; background:#fff; box-shadow:0 10px 30px rgba(15,23,42,.06); }
+    .card img { width:100%; height:220px; object-fit:cover; display:block; }
+    .card-body { padding:24px; }
+    .card h2 { color:var(--dark); margin:0 0 8px; font-size:1.25rem; }
+    .meta { color:var(--muted); font-size:.82rem; margin-bottom:12px; }
+    .card p { margin:0 0 18px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .pagination { display:flex; align-items:center; justify-content:center; gap:14px; margin:-42px 0 70px; color:var(--muted); }
+    .pagination a { padding:8px 12px; color:var(--primary); border:1px solid var(--border); border-radius:8px; font-weight:700; }
+    .button { display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; border-radius:9px; border:1px solid var(--border); font-weight:700; }
+    .button-primary { color:#fff; background:var(--primary); border-color:var(--primary); }
+    .empty { grid-column:1/-1; text-align:center; padding:60px 20px; }
+    footer { padding:24px 0; border-top:1px solid var(--border); text-align:center; color:var(--muted); }
+    @media(max-width:700px) { .nav-content { padding:14px 0; flex-direction:column; gap:8px; } .nav-links { padding:0; flex-wrap:wrap; justify-content:center; } .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a class="logo" href="{% url 'kanhaiya' %}">Kanhaiya Khansare<span>.</span></a>
+      <nav><ul class="nav-links"><li><a href="{% url 'kanhaiya' %}#about">About</a></li><li><a href="{% url 'kanhaiya' %}#skills">Skills</a></li><li><a href="{% url 'projects' %}">Projects</a></li><li><a href="{% url 'kanhaiya' %}#contact">Contact</a></li></ul></nav>
     </div>
-    <div class="description">
-      <h1>{{ addblog.p_name }}</h1>
-      <h2>{{ addblog.author }}</h2>
-      <p> {{ addblog.content }}</p>
-      <p class="blue-more">
-        <a href="{{ addblog.p_url }}"><i class="fa fa-github"> </i> :- {{ addblog.p_url }}</a>
-      </p>
-      <p class="read-more">
-        <a href="#">Read More</a>
-      </p>
+  </header>
+
+  <section class="header">
+    <div class="container">
+      <h1>Projects</h1>
+      <p>QA tools, automation frameworks, testing reports, and project work.</p>
     </div>
-  </div>
-                    </div>
-                    </div>
-            </section>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      {% for project in projects %}
+      <article class="card">
+        {% if project.Img %}<img src="{{ project.Img.url }}" alt="{{ project.p_name }}">{% endif %}
+        <div class="card-body">
+          <h2>{{ project.p_name }}</h2>
+          <div class="meta">{% if project.author %}{{ project.author }} · {% endif %}{{ project.timeStamp|date:"d M Y" }}</div>
+          <p>{{ project.Decri }}</p>
+          <div class="actions">
+            <a class="button" href="{% url 'project_detail' project.sno %}">Read Details</a>
+            {% if project.safe_p_url %}<a class="button button-primary" href="{{ project.safe_p_url }}" target="_blank" rel="noopener noreferrer">View Project</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <div class="empty">
+        <h2>No projects published yet</h2>
+        <p>Create one from the <a href="{% url 'admin:index' %}" style="color:var(--primary);font-weight:700;">Django admin</a>.</p>
+      </div>
       {% endfor %}
-<center>
-<div class="pagination">
-    <span class="step-links">
-        {% if page_obj.has_previous %}
-            <a class="center" href="?page=1">&laquo; first</a>
-            <a class="center" href="?page={{ page_obj.previous_page_number }}">previous</a>
-        {% endif %}
+    </div>
+    {% if projects.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Project pages">
+      {% if projects.has_previous %}<a href="?page={{ projects.previous_page_number }}" aria-label="Previous page">← Previous</a>{% endif %}
+      <span>Page {{ projects.number }} of {{ projects.paginator.num_pages }}</span>
+      {% if projects.has_next %}<a href="?page={{ projects.next_page_number }}" aria-label="Next page">Next →</a>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
 
-        <span class="current center">
-            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
-        </span>
-
-        {% if page_obj.has_next %}
-            <a class="center" href="?page={{ page_obj.next_page_number }}">next</a>
-            <a class="center" href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
-        {% endif %}
-    </span>
-</div>
-</center>
-
-
-{% endblock content %}
+  <footer><div class="container">© {% now "Y" %} Kanhaiya Khansare</div></footer>
+</body>
+</html>
