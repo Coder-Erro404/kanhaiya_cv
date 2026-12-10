@@ -11,8 +11,6 @@ https://docs.djangoproject.com/en/1.11/ref/settings/
 """
 
 import os
-from django.core.exceptions import ImproperlyConfigured
-from django.core.management.utils import get_random_secret_key
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,22 +21,11 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Production values must come from the environment. The fallback key is only
 # for local development and is intentionally not suitable for deployment.
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True').strip().lower() in {'1', 'true', 'yes', 'on'}
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
-if not SECRET_KEY:
-    if not DEBUG:
-        raise ImproperlyConfigured('Set DJANGO_SECRET_KEY when DJANGO_DEBUG is false.')
-    SECRET_KEY = get_random_secret_key()
+DEBUG = True
 
-allowed_hosts = os.environ.get('DJANGO_ALLOWED_HOSTS', '').strip()
-if allowed_hosts:
-    ALLOWED_HOSTS = [host.strip() for host in allowed_hosts.split(',') if host.strip()]
-else:
-    # Keep the deployed PythonAnywhere host working when the optional
-    # DJANGO_ALLOWED_HOSTS setting has not been configured yet.
-    ALLOWED_HOSTS = ['kanhaiya.pythonanywhere.com']
-    if DEBUG:
-        ALLOWED_HOSTS += ['localhost', '127.0.0.1', '[::1]', 'testserver']
+ALLOWED_HOSTS = ['*']
+
+SECRET_KEY = 'nx&9!9y2qg#+wzacv*g#uo-4l$!jchxblzi-)w+2*_-)#-3mq9'
 
 
 # Application definition    
@@ -63,6 +50,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "django.middleware.security.SecurityMiddleware",
 ]
 
 if not DEBUG:
