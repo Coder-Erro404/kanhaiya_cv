@@ -33,10 +33,12 @@ if not SECRET_KEY:
 allowed_hosts = os.environ.get('DJANGO_ALLOWED_HOSTS', '').strip()
 if allowed_hosts:
     ALLOWED_HOSTS = [host.strip() for host in allowed_hosts.split(',') if host.strip()]
-elif DEBUG:
-    ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]', 'testserver']
 else:
-    raise ImproperlyConfigured('Set DJANGO_ALLOWED_HOSTS to a comma-separated host list.')
+    # Keep the deployed PythonAnywhere host working when the optional
+    # DJANGO_ALLOWED_HOSTS setting has not been configured yet.
+    ALLOWED_HOSTS = ['kanhaiya.pythonanywhere.com']
+    if DEBUG:
+        ALLOWED_HOSTS += ['localhost', '127.0.0.1', '[::1]', 'testserver']
 
 
 # Application definition    
