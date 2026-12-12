@@ -21,11 +21,28 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Production values must come from the environment. The fallback key is only
 # for local development and is intentionally not suitable for deployment.
-DEBUG = True
+def env_bool(name, default=False):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {'1', 'true', 'yes', 'on'}
 
-ALLOWED_HOSTS = ['*']
 
-SECRET_KEY = 'nx&9!9y2qg#+wzacv*g#uo-4l$!jchxblzi-)w+2*_-)#-3mq9'
+DEBUG = env_bool('DJANGO_DEBUG', True)
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        'DJANGO_ALLOWED_HOSTS',
+        '127.0.0.1,localhost,.pythonanywhere.com',
+    ).split(',')
+    if host.strip()
+]
+
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'nx&9!9y2qg#+wzacv*g#uo-4l$!jchxblzi-)w+2*_-)#-3mq9',
+)
 
 
 # Application definition    
@@ -50,7 +67,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    "django.middleware.security.SecurityMiddleware",
 ]
 
 if not DEBUG:
@@ -135,6 +151,10 @@ STATIC_URL = '/static/'
 
 
 STATIC_ROOT = os.environ.get('DJANGO_STATIC_ROOT', os.path.join(BASE_DIR, 'static'))
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'kanhaiya_app', 'static'),
+]
+
 STORAGES = {
     'default': {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
@@ -146,6 +166,13 @@ STORAGES = {
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.environ.get('DJANGO_MEDIA_ROOT', os.path.join(BASE_DIR, 'media'))
+
+# CSRF Trusted Origins
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
+]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
