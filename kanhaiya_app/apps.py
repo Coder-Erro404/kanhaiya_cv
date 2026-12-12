@@ -6,3 +6,4 @@ from django.apps import AppConfig
 
 class KanhaiyaAppConfig(AppConfig):
     name = 'kanhaiya_app'
+    default_auto_field = 'django.db.models.BigAutoField'
